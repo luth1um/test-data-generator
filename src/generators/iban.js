@@ -1,3 +1,5 @@
+import { IBAN_COUNTRY, randomIban } from "test-data-kit";
+
 import { COUNTRIES, ISO_CODE_COUNTRY_MAP } from "../misc/countries.js";
 import {
   ALL_DIGITS,
@@ -175,8 +177,7 @@ function frenchIBAN() {
  * @returns {string}
  */
 function germanIBAN() {
-  const bbanPattern = [{ allowedChars: ALL_DIGITS, length: 18 }];
-  return generateSimpleIban(COUNTRIES.GERMANY.isoCode, bbanPattern);
+  return randomIban(IBAN_COUNTRY.GERMANY);
 }
 
 /**

@@ -1,4 +1,7 @@
+import wasm from "vite-plugin-wasm";
+
 export default {
+  plugins: [wasm()],
   base: "/test-data-generator/",
   build: {
     outDir: "dist/test-data-generator",
