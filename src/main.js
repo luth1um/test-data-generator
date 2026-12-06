@@ -6,7 +6,7 @@ import { initFooter } from "./ui/footerUi.js";
 import { initTheme } from "./ui/theme.js";
 import { setupUI } from "./ui/uiLogic.js";
 
-await init();
+const wasmReady = init();
 
 const app = document.getElementById("app");
 app.innerHTML = "";
@@ -19,9 +19,6 @@ const mainLandmark = document.createElement("main");
 mainLandmark.setAttribute("role", "main");
 app.appendChild(mainLandmark);
 
-setupUI(header, mainLandmark);
+setupUI(header, mainLandmark, wasmReady);
 initTheme(mainLandmark);
 initFooter(app);
-
-// signal that the application is ready (helpful for testing)
-document.documentElement.dataset.appReady = "true";

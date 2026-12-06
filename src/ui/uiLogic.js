@@ -62,8 +62,9 @@ export const TEST_ID_BUTTON_DOWNLOAD = "button-download";
  *
  * @param {HTMLElement} header - the header landmark of the page
  * @param {HTMLElement} mainLandmark - the main landmark of the page
+ * @param {Promise<unknown>} wasmReady - resolves once the generator module is ready
  */
-export function setupUI(header, mainLandmark) {
+export function setupUI(header, mainLandmark, wasmReady) {
   // Add heading
   const heading = document.createElement("h1");
   heading.textContent = "Test-Data Generator";
@@ -181,6 +182,7 @@ export function setupUI(header, mainLandmark) {
   generateButton.id = "generate-button";
   generateButton.setAttribute(DATA_TEST_ID, TEST_ID_BUTTON_GENERATE);
   generateButton.textContent = "Generate";
+  generateButton.disabled = true;
 
   // Download button
   const downloadButton = document.createElement("button");
@@ -242,6 +244,14 @@ export function setupUI(header, mainLandmark) {
   mainLandmark.appendChild(formRow);
   mainLandmark.appendChild(resultSection);
 
+  wasmReady
+    .then(() => {
+      generateButton.disabled = false;
+    })
+    .catch(() => {
+      log.error("Failed to load WASM module");
+    });
+
   // Map of generator functions by type
   const generators = {
     bic: (args) => generateBIC(args.country),
@@ -293,6 +303,10 @@ export function setupUI(header, mainLandmark) {
    * generateData(); // Generates data based on current form values
    */
   function generateData() {
+    if (generateButton.disabled) {
+      return;
+    }
+
     const type = typeSelect.value;
     const amount = Math.max(1, parseInt(amountInput.value, 10) || 1);
     const args = getSelectedArgs();
