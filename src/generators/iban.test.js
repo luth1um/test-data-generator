@@ -46,7 +46,7 @@ const COUNTRY_CONFIGS = [
   new IBANTestConfiguration(COUNTRIES.RUSSIA, 33, /^\d{14}[A-Z0-9]{15}$/),
   new IBANTestConfiguration(COUNTRIES.SAN_MARINO, 27, /^[A-Z]\d{10}[A-Z0-9]{12}$/),
   new IBANTestConfiguration(COUNTRIES.SPAIN, 24, /^\d+$/),
-  new IBANTestConfiguration(COUNTRIES.SWITZERLAND, 21, /^\d+$/),
+  new IBANTestConfiguration(COUNTRIES.SWITZERLAND, 21, /^\d{5}[A-Z0-9]{12}$/),
   new IBANTestConfiguration(COUNTRIES.VATICAN_CITY, 22, /^\d+$/),
 ];
 

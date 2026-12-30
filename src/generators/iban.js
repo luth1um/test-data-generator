@@ -1,4 +1,4 @@
-import { IBAN_COUNTRY, randomIban } from "test-data-kit";
+import { IbanCountry, randomIban } from "test-data-kit";
 
 import { COUNTRIES, ISO_CODE_COUNTRY_MAP } from "../misc/countries.js";
 import {
@@ -74,14 +74,14 @@ export function generateIBAN(countryCode) {
  * @returns {string}
  */
 function andorranIBAN() {
-  return randomIban(IBAN_COUNTRY.ANDORRA);
+  return randomIban(IbanCountry.ANDORRA);
 }
 
 /**
  * @returns {string}
  */
 function austrianIBAN() {
-  return randomIban(IBAN_COUNTRY.AUSTRIA);
+  return randomIban(IbanCountry.AUSTRIA);
 }
 
 /**
@@ -121,14 +121,14 @@ function bulgarianIBAN() {
  * @returns {string}
  */
 function croatianIBAN() {
-  return randomIban(IBAN_COUNTRY.CROATIA);
+  return randomIban(IbanCountry.CROATIA);
 }
 
 /**
  * @returns {string}
  */
 function cypriotIBAN() {
-  return randomIban(IBAN_COUNTRY.CYPRUS);
+  return randomIban(IbanCountry.CYPRUS);
 }
 
 /**
@@ -167,21 +167,21 @@ function frenchIBAN() {
  * @returns {string}
  */
 function germanIBAN() {
-  return randomIban(IBAN_COUNTRY.GERMANY);
+  return randomIban(IbanCountry.GERMANY);
 }
 
 /**
  * @returns {string}
  */
 function greekIBAN() {
-  return randomIban(IBAN_COUNTRY.GREECE);
+  return randomIban(IbanCountry.GREECE);
 }
 
 /**
  * @returns {string}
  */
 function icelandicIBAN() {
-  return randomIban(IBAN_COUNTRY.ICELAND);
+  return randomIban(IbanCountry.ICELAND);
 }
 
 /**
@@ -196,44 +196,35 @@ function italianIBAN() {
  * @returns {string}
  */
 function irishIBAN() {
-  return randomIban(IBAN_COUNTRY.IRELAND);
+  return randomIban(IbanCountry.IRELAND);
 }
 
 /**
  * @returns {string}
  */
 function latvianIBAN() {
-  return randomIban(IBAN_COUNTRY.LATVIA);
+  return randomIban(IbanCountry.LATVIA);
 }
 
 /**
  * @returns {string}
  */
 function liechtensteinerIBAN() {
-  const bbanPattern = [
-    { allowedChars: ALL_DIGITS, length: 5 },
-    { allowedChars: ALL_LETTERS_AND_ALL_DIGITS, length: 12 },
-  ];
-  return generateSimpleIban(COUNTRIES.LIECHTENSTEIN.isoCode, bbanPattern);
+  return randomIban(IbanCountry.LIECHTENSTEIN);
 }
 
 /**
  * @returns {string}
  */
 function lithuanianIBAN() {
-  const bbanPattern = [{ allowedChars: ALL_DIGITS, length: 16 }];
-  return generateSimpleIban(COUNTRIES.LITHUANIA.isoCode, bbanPattern);
+  return randomIban(IbanCountry.LITHUANIA);
 }
 
 /**
  * @returns {string}
  */
 function luxembourgishIBAN() {
-  const bbanPattern = [
-    { allowedChars: ALL_DIGITS, length: 3 },
-    { allowedChars: ALL_LETTERS_AND_ALL_DIGITS, length: 13 },
-  ];
-  return generateSimpleIban(COUNTRIES.LUXEMBOURG.isoCode, bbanPattern);
+  return randomIban(IbanCountry.LUXEMBOURG);
 }
 
 /**
@@ -252,8 +243,7 @@ function malteseIBAN() {
  * @returns {string}
  */
 function moldovanIBAN() {
-  const bbanPattern = [{ allowedChars: ALL_LETTERS_AND_ALL_DIGITS, length: 20 }];
-  return generateSimpleIban(COUNTRIES.MOLDOVA.isoCode, bbanPattern);
+  return randomIban(IbanCountry.MOLDOVA);
 }
 
 /**
@@ -315,22 +305,14 @@ function polishIBAN() {
  * @returns {string}
  */
 function romanianIBAN() {
-  const bbanPattern = [
-    { allowedChars: ALL_LETTERS, length: 4 },
-    { allowedChars: ALL_LETTERS_AND_ALL_DIGITS, length: 16 },
-  ];
-  return generateSimpleIban(COUNTRIES.ROMANIA.isoCode, bbanPattern);
+  return randomIban(IbanCountry.ROMANIA);
 }
 
 /**
  * @returns {string}
  */
 function russianIBAN() {
-  const bbanPattern = [
-    { allowedChars: ALL_DIGITS, length: 14 },
-    { allowedChars: ALL_LETTERS_AND_ALL_DIGITS, length: 15 },
-  ];
-  return generateSimpleIban(COUNTRIES.RUSSIA.isoCode, bbanPattern);
+  return randomIban(IbanCountry.RUSSIA);
 }
 
 /**
@@ -373,16 +355,14 @@ function spanishIBAN() {
  * @returns {string}
  */
 function swissIBAN() {
-  const bbanPattern = [{ allowedChars: ALL_DIGITS, length: 17 }];
-  return generateSimpleIban(COUNTRIES.SWITZERLAND.isoCode, bbanPattern);
+  return randomIban(IbanCountry.SWITZERLAND);
 }
 
 /**
  * @returns {string}
  */
 function vaticanIBAN() {
-  const bbanPattern = [{ allowedChars: ALL_DIGITS, length: 18 }];
-  return generateSimpleIban(COUNTRIES.VATICAN_CITY.isoCode, bbanPattern);
+  return randomIban(IbanCountry.VATICAN_CITY);
 }
 
 function frenchOrMonegasqueBBAN() {
